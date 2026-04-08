@@ -1,0 +1,35 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "Hakediş Raporu",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "Hakediş Raporu"
+  },
+  "ui5AppDetails": {
+    "appId": "com.soapeople.zmmintlogrpr"
+  },
+  "navigation": {
+    "targetMappingId": "UI5R_5344DAE8C25C441B97279C3E9601551F2687DE6A_TM",
+    "semanticObject": "zmmintlogrpr",
+    "action": "manage",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "UI5R_5344DAE8C25C441B97279C3E9601551F2687DE6A_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "Hakediş Raporu",
+        "subtitle": "Hakediş Raporu"
+      }
+    }
+  ]
+}

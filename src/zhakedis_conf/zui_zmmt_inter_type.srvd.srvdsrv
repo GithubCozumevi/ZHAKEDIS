@@ -1,0 +1,5 @@
+@ObjectModel.leadingEntity.name: 'ZI_zmmt_inter_type_S'
+define service ZUI_ZMMT_INTER_TYPE {
+  expose ZI_ZMMT_INTER_TYPE_S as zmmt_inter_typeS;
+  expose ZI_ZMMT_INTER_TYPE as zmmt_inter_type;
+}

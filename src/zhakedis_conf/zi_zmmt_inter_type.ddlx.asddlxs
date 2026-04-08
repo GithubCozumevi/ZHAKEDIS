@@ -1,0 +1,52 @@
+@Metadata.layer: #CUSTOMER
+@UI: {
+  headerInfo: {
+    typeName: 'zmmt_inter_type', 
+    typeNamePlural: 'zmmt_inter_types', 
+    title: {
+      type: #STANDARD, 
+      label: 'Kesinti Türü Bakım Tablosu', 
+      value: 'Interruptiontype'
+    }
+  }
+}
+annotate view ZI_zmmt_inter_type with
+{
+  @UI.identification: [ {
+    position: 1 
+  } ]
+  @UI.lineItem: [ {
+    position: 1 
+  }, 
+  {
+    type: #FOR_ACTION, 
+    dataAction: 'Copy', 
+    label: 'Seçilen girişi kopyala', 
+    invocationGrouping: #CHANGE_SET
+  } ]
+  @UI.facet: [ {
+    id: 'ZI_zmmt_inter_type', 
+    purpose: #STANDARD, 
+    type: #IDENTIFICATION_REFERENCE, 
+    label: 'Kesinti Türü Bakım Tablosu', 
+    position: 1 
+  } ]
+  Interruptiontype;
+  
+  @UI.identification: [ {
+    position: 2 
+  } ]
+  @UI.lineItem: [ {
+    position: 2 
+  } ]
+  Interruptiontypetxt;
+  
+   @UI.identification: [ {
+    position: 3
+  } ]
+  @UI.lineItem: [ {
+    position: 3,
+    label: 'Vergi Göstergesi'
+  } ]
+  taxcode;
+}

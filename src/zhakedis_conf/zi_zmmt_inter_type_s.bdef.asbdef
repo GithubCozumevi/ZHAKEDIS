@@ -1,0 +1,88 @@
+managed with additional save implementation in class ZBP_I_ZMMT_INTER_TYPE unique;
+strict;
+with draft;
+define behavior for ZI_zmmt_inter_type_S alias zmmt_inter_typeS
+draft table ZMMT_INTER_TYPES
+with unmanaged save
+lock master total etag LastChangedAtMax
+authorization master( global )
+{
+  field ( readonly )
+   SingletonID;
+
+  field ( features : instance )
+   TransportRequestID;
+
+  field ( notrigger )
+   SingletonID,
+   LastChangedAtMax;
+
+
+  update;
+  internal create;
+  internal delete;
+
+  draft action ( features : instance ) Edit;
+  draft action Activate optimized;
+  draft action Discard;
+  draft action Resume;
+  draft determine action Prepare;
+  action ( features : instance ) SelectCustomizingTransptReq parameter D_SelectCustomizingTransptReqP result [1] $self;
+
+  association _zmmt_inter_type { create ( features : instance ); with draft; }
+
+  validation ValidateTransportRequest on save ##NOT_ASSIGNED_TO_DETACT
+  {
+    create;
+    update;
+  }
+
+  side effects
+  {
+    action SelectCustomizingTransptReq affects
+        $self;
+  }
+
+}
+
+define behavior for ZI_zmmt_inter_type alias zmmt_inter_type ##UNMAPPED_FIELD
+persistent table ZMMT_INTER_TYPE
+draft table ZMMT_INTER_TYP_D
+lock dependent by _zmmt_inter_typeS
+authorization dependent by _zmmt_inter_typeS
+{
+  field ( mandatory : create )
+   Interruptiontype;
+
+  field ( readonly )
+   SingletonID;
+
+  field ( readonly : update )
+   Interruptiontype;
+
+  field ( notrigger )
+   SingletonID;
+
+
+  update( features : global );
+  delete( features : global );
+
+  factory action ( features : instance ) Copy parameter ZD_zmmt_inter_type [1];
+
+  mapping for ZMMT_INTER_TYPE
+  {
+    Interruptiontype = INTERRUPTIONTYPE;
+    Interruptiontypetxt = INTERRUPTIONTYPETXT;
+    Taxcode = TAXCODE;
+  }
+
+  association _zmmt_inter_typeS { with draft; }
+
+  validation ValidateTransportRequest on save ##NOT_ASSIGNED_TO_DETACT
+  {
+    create;
+    update;
+    delete;
+  }
+
+}
